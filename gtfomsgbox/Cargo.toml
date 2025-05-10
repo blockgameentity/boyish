@@ -1,0 +1,11 @@
+[package]
+name = "gtfomsgbox"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+crochet = "0.2.3"
+winapi = { version = "0.3.9", features = ["windef"] }
+
+[lib]
+crate-type = ["cdylib"]
