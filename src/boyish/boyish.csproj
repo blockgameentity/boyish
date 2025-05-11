@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net9.0-windows</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <DebugType>none</DebugType>
+        <DebugSymbols>false</DebugSymbols>
+        <PublishSingleFile>true</PublishSingleFile>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="boiii.json" />
+        <EmbeddedResource Include="boiii.zip" />
+        <EmbeddedResource Include="app.zip" />
+        <EmbeddedResource Include="../gtfomsgbox/target/release/gtfomsgbox.dll" />
+        <EmbeddedResource Include="../../vendor/boiii-free/build/bin/x64/Release/boiii.exe" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Blake3" Version="2.0.0" />
+      <PackageReference Include="JetBrains.Annotations" Version="2024.3.0" />
+      <PackageReference Include="RestSharp" Version="112.1.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Reference Include="EdgeSharp">
+        <HintPath>..\..\vendor\EdgeSharp\src\EdgeSharp\bin\Release\net9.0\win-x64\publish\EdgeSharp.dll</HintPath>
+      </Reference>
+      <Reference Include="EdgeSharp.Core">
+        <HintPath>..\..\vendor\EdgeSharp\src\EdgeSharp\bin\Release\net9.0\win-x64\publish\EdgeSharp.Core.dll</HintPath>
+      </Reference>
+      <Reference Include="Lunar">
+        <HintPath>..\..\vendor\lunar\src\Lunar\bin\Release\net8.0\win-x64\publish\Lunar.dll</HintPath>
+      </Reference>
+      <Reference Include="Microsoft.Web.WebView2.Core">
+        <HintPath>..\..\vendor\EdgeSharp\src\EdgeSharp\bin\Release\net9.0\win-x64\publish\Microsoft.Web.WebView2.Core.dll</HintPath>
+      </Reference>
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Remove="app.manifest" />
+      <Resource Include="app.manifest" />
+    </ItemGroup>
+
+</Project>

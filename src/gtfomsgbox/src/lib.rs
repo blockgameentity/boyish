@@ -10,15 +10,15 @@ use winapi::um::winnt::{DLL_PROCESS_ATTACH, DLL_PROCESS_DETACH, LPCSTR};
 extern "system" fn DllMain(dll_module: HINSTANCE, call_reason: DWORD, reserved: LPVOID) -> BOOL {
     match call_reason {
         DLL_PROCESS_ATTACH => {
-            crochet::enable!(messageboxa_hook).expect("Could not enable messageboxw hook")
+            crochet::enable!(messageboxa_hook).expect("Could not enable messageboxa hook")
         }
         DLL_PROCESS_DETACH => {
-            crochet::disable!(messageboxa_hook).expect("Could not disable messageboxw hook")
+            crochet::disable!(messageboxa_hook).expect("Could not disable messageboxa hook")
         }
         _ => {}
     }
 
-    TRUE
+    return TRUE;
 }
 
 fn lpcstr_to_string(lpcstr: *const i8) -> String {
@@ -27,10 +27,10 @@ fn lpcstr_to_string(lpcstr: *const i8) -> String {
     }
 
     unsafe {
-        CStr::from_ptr(lpcstr)
+        return CStr::from_ptr(lpcstr)
             .to_str()
             .unwrap_or("")
-            .to_string()
+            .to_string();
     }
 }
 

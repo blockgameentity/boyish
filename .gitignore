@@ -1,4 +1,7 @@
 .idea/
-boyish/bin/
-boyish/obj/
-gtfomsgbox/target/
+src/boyish/bin/
+src/boyish/obj/
+src/gtfomsgbox/target/
+src/web/.astro/
+src/web/dist/
+src/web/node_modules/
