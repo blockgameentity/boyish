@@ -1,34 +1,18 @@
-﻿using EdgeSharp;
-using JetBrains.Annotations;
-using Microsoft.Web.WebView2.Core;
+﻿using System.Diagnostics;
+using System.Runtime.InteropServices;
+using boyish;
+using Lunar;
+using Lunar.SymbolResolution;
 
-namespace boyish;
+await Checker.EnsureBoiiiFiles();
 
-internal static class Program
-{
-    [STAThread]
-    private static void Main(string[] args)
-    {
-        //Checker.EnsureAppFiles();
-        Task.Run(async () => await Checker.Finalize()).GetAwaiter().GetResult();
-        
-        // for now we honestly dont need a whole gui app for this at least atm
-        return;
-        
-/*
-        WebView2Loader.AppDirectory = Constants.WorkFolder;
-        CoreWebView2Environment.SetLoaderDllFolderPath(Constants.WorkFolder);
-        
-        AppBuilder
-            .Create()
-            .UseConfig<WebViewConfig>()
-            .UseWindow<MainWindow>()
-            .UseApp<MyApp>()
-            .Build()
-            .Run(args);
-*/
-    }
-}
+SymbolDownloader.FindOrDownloadNtdllSymbols(Architecture.X64);
 
-[UsedImplicitly]
-public class MyApp : EdgeSharpApp;
+var binaryArray = EmbeddedResources.GetMemoryBytes("boiii.exe");
+
+Checker.EnsureBoiiiBinary(binaryArray);
+
+var proc = Process.Start("boiii.exe");
+var mapper = new LibraryMapper(proc, EmbeddedResources.GetMemoryBytes("gtfomsgbox.dll"));
+
+mapper.MapLibrary();
