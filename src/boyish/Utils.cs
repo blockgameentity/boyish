@@ -1,5 +1,4 @@
-﻿using System.Runtime.InteropServices;
-using System.Text.Json;
+﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 using Blake3;
 using RestSharp;
@@ -45,9 +44,7 @@ public static class Utils
             int bytesRead;
 
             while ((bytesRead = stream.Read(buffer, 0, buffer.Length)) > 0)
-            {
                 hasher.Update(buffer.AsSpan(0, bytesRead));
-            }
         }
         return hasher.Finalize();
     }

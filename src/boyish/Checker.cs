@@ -31,6 +31,7 @@ public static class Checker
                     $"{file.FilePath} does not have the same hash as mentioned! Mentioned: {file.Blake3}, Current: {hash}");
         }
         
+        // TODO: test this
         if (warningsList.Count != 0)
         {
             var assembledWarnings =
@@ -51,9 +52,7 @@ public static class Checker
     public static void EnsureBoiiiBinary(Memory<byte> binaryArray)
     {
         if (!File.Exists("boiii.exe"))
-        {
             File.WriteAllBytes("boiii.exe", binaryArray.ToArray());
-        }
 
         if (!File.Exists("boiii.exe") ||
             Utils.HashFile("boiii.exe") == Utils.HashMemory(binaryArray)) return;
