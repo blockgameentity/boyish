@@ -1,0 +1,4 @@
+# todo list
+
+- idk why but one of my friends needed the zlib and curl dll even tho i didnt need it. maybe some dev sdk is pulling it into the path so users may need it? i got no clue but solution is to distribute it with the boyish exe and make it self extract the dlls just in case.
+- make boyish independent of ezz boiii's servers. the ezz boiii server is still hardcoded into the dll which i havent removed yet. idk what to do about it yet. in the years that ive been using ezz boiii they havent done anything malicious so far but you never know nowadays idk. also it will go down at some point and that is the original intention of having the offline files in this repo as well.
