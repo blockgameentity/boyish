@@ -1,5 +1,8 @@
 .idea/
 src/boyish/bin/
 src/boyish/obj/
-src/gtfomsgbox/target/
 dist/
+.vscode/
+build/
+src/gtfomsgbox/src/target/
+src/gtfomsgbox/target/
